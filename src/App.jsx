@@ -71,7 +71,8 @@ const LOCAL_STORAGE_KEY = `andrea_vlogs_${appId}`;
 
 // Opcional: coloca aquí el número de WhatsApp con código de país (sin + ni espacios, ej: '584121234567')
 // Si se deja vacío (''), WhatsApp te dejará elegir el grupo o contacto directamente.
-const WHATSAPP_PHONE = '';
+const WHATSAPP_GROUP_URL =
+  'https://chat.whatsapp.com/G6nFFWRvqYJ1hlewy38Pax?s=cl&p=a&iam=2';
 
 // ==========================================
 // 2. CONSTANTES, ESTADOS Y PLANTILLA
@@ -177,15 +178,54 @@ const saveLocalVlogs = (items) => {
   }
 };
 
-const openWhatsAppMessage = (message, customPhone = WHATSAPP_PHONE) => {
-  const encoded = encodeURIComponent(message);
-  const url = customPhone
-    ? `https://wa.me/${customPhone}?text=${encoded}`
-    : `https://wa.me/?text=${encoded}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
+const copyTextFallback = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Respaldo para iOS / Android
+    }
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
 };
 
-const openWhatsAppVlogUpdate = (vlog) => {
+const openWhatsAppMessage = async (message, onNotify) => {
+  const cleanMessage = (message || '').trim();
+  const copied = cleanMessage ? await copyTextFallback(cleanMessage) : false;
+
+  if (typeof onNotify === 'function') {
+    onNotify(
+      copied
+        ? '✅ Mensaje copiado. Pégalo en el grupo de WhatsApp.'
+        : 'Abriendo el grupo de WhatsApp...',
+      copied ? 'success' : 'error'
+    );
+  }
+
+  setTimeout(() => {
+    const popup = window.open(WHATSAPP_GROUP_URL, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.assign(WHATSAPP_GROUP_URL);
+    }
+  }, 750);
+};
+
+const openWhatsAppVlogUpdate = (vlog, onNotify) => {
   const statusLabel = getStatusMeta(vlog.status).label;
   const link = vlog.publishedUrl || vlog.draftUrl || vlog.driveUrl || window.location.href;
   const message =
@@ -194,7 +234,7 @@ const openWhatsAppVlogUpdate = (vlog) => {
     `📌 *Fase actual:* ${statusLabel}\n` +
     `🔗 *Enlace:* ${link}\n\n` +
     `📲 Revisa los detalles en el Portal: ${window.location.href}`;
-  openWhatsAppMessage(message);
+  openWhatsAppMessage(message, onNotify);
 };
 
 // ==========================================
@@ -595,9 +635,10 @@ export default function AndreaVlogTracker() {
               <button
                 type="button"
                 onClick={() =>
-                  openWhatsAppMessage(
-                    `Hola 💖 Recordatorio amigable: ${paymentBannerInfo.title}. ¡Gracias por confiar en Estudio Soko!`
-                  )
+openWhatsAppMessage(
+  `Hola 💖 Recordatorio amigable: ${paymentBannerInfo.title}. ¡Gracias por confiar en Estudio Soko!`,
+  showToast
+)
                 }
                 className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${paymentBannerInfo.btnClass}`}
               >
@@ -864,7 +905,7 @@ export default function AndreaVlogTracker() {
                                 )}
                                 <button
                                   type="button"
-                                  onClick={() => openWhatsAppVlogUpdate(vlog)}
+                                  onClick={() => openWhatsAppVlogUpdate(vlog, showToast)}
                                   className="px-2.5 py-1.5 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-xs font-bold text-[#128C7E] hover:bg-[#25D366]/25 inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   <MessageCircle className="w-3.5 h-3.5" />
@@ -950,7 +991,7 @@ export default function AndreaVlogTracker() {
                                 )}
                                 <button
                                   type="button"
-                                  onClick={() => openWhatsAppVlogUpdate(vlog)}
+                                  onClick={() => openWhatsAppVlogUpdate(vlog, showToast)}
                                   className="p-2 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#128C7E] hover:bg-[#25D366]/25 cursor-pointer"
                                   title="Avisar por WhatsApp"
                                 >
@@ -1183,7 +1224,9 @@ export default function AndreaVlogTracker() {
                   </select>
                   <button
                     type="button"
-                    onClick={() => openWhatsAppVlogUpdate(selectedVlog)}
+                    onClick={() => openWhatsAppVlogUpdate(selectedVlog, showToast)}
+```[cite: 14]
+
                     className="px-3 py-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-xs font-bold text-[#128C7E] inline-flex items-center gap-1.5 hover:bg-[#25D366]/25 cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
