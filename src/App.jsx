@@ -200,45 +200,20 @@ const openWhatsAppVlogUpdate = (vlog) => {
 // ==========================================
 // 4. LOGOS SVG (BRANDING ANDREA CON ESTILO)
 // ==========================================
-const AndreaWordmark = ({ className = 'h-12' }) => (
-  <svg viewBox="0 0 360 95" className={className} aria-label="andrea con estilo">
-    <text
-      x="180"
-      y="40"
-      textAnchor="middle"
-      fill="#DB2849"
-      style={{ fontFamily: "'DM Serif Display', 'Playfair Display', Georgia, serif", fontSize: '42px', fontWeight: 700, letterSpacing: '-0.02em' }}
-    >
-      andrea
-    </text>
-    <text
-      x="180"
-      y="82"
-      textAnchor="middle"
-      fill="#DB2849"
-      style={{ fontFamily: "'DM Serif Display', 'Playfair Display', Georgia, serif", fontSize: '42px', fontWeight: 700, letterSpacing: '-0.02em' }}
-    >
-      c<tspan fill="#FF7BB6">♥</tspan>n estilo
-    </text>
-  </svg>
+const AndreaWordmark = ({ className = 'h-10 w-auto' }) => (
+  <img
+    src="/logo-andrea-wordmark.png"
+    alt="andrea con estilo"
+    className={`${className} object-contain shrink-0`}
+  />
 );
 
-const AndreaMonogram = ({ className = 'w-9 h-9' }) => (
-  <svg viewBox="0 0 80 64" className={className} aria-label="Andrea monograma">
-    <path
-      d="M16 48 C16 48 4 38 4 29 C4 24 8 20 12.5 20 C15.2 20 17.5 21.5 18.5 23.5 C19.5 21.5 21.8 20 24.5 20 C29 20 33 24 33 29 C33 38 21 48 21 48 Z"
-      fill="#DB2849"
-      transform="translate(-1, 2) scale(0.95)"
-    />
-    <text
-      x="34"
-      y="52"
-      fill="#DB2849"
-      style={{ fontFamily: "'DM Serif Display', 'Playfair Display', Georgia, serif", fontSize: '58px', fontWeight: 700 }}
-    >
-      a
-    </text>
-  </svg>
+const AndreaMonogram = ({ className = 'h-10 w-auto' }) => (
+  <img
+    src="/logo-a-corazon.png"
+    alt="Monograma Andrea Con Estilo"
+    className={`${className} object-contain shrink-0`}
+  />
 );
 
 // ==========================================
