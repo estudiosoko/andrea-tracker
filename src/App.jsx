@@ -1225,8 +1225,6 @@ openWhatsAppMessage(
                   <button
                     type="button"
                     onClick={() => openWhatsAppVlogUpdate(selectedVlog, showToast)}
-```[cite: 14]
-
                     className="px-3 py-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-xs font-bold text-[#128C7E] inline-flex items-center gap-1.5 hover:bg-[#25D366]/25 cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
