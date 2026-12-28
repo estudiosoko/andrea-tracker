@@ -624,12 +624,7 @@ export default function AndreaVlogTracker() {
             <AndreaMonogram className="w-11 h-11 shrink-0" />
             <div>
               <div className="flex items-center gap-3 flex-wrap">
-                <span
-                  className="text-2xl sm:text-3xl font-bold text-[#DB2849] leading-none"
-                  style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
-                >
-                  andrea c<span className="text-[#FF7BB6]">♥</span>n estilo
-                </span>
+                <AndreaWordmark className="h-7 sm:h-8 w-auto" />
                 <span
                   className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${
                     cloudReady
