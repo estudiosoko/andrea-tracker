@@ -666,7 +666,7 @@ export default function AndreaVlogTracker() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#515151]/80 mt-1">
-                ESTUDIO SOKO · Tracker de Vlogs (@AndreaConestilo1)
+                ESTUDIO SOKO · Tracker de Vlogs (@Andreaconestilo)
               </p>
             </div>
           </div>
